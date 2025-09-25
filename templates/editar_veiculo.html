@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Editar Veículo</h2>
+
+<form method="POST">
+    <label>Marca:</label><br>
+    <input type="text" name="marca" value="{{ veiculo[1] }}" required><br>
+
+    <label>Modelo:</label><br>
+    <input type="text" name="modelo" value="{{ veiculo[2] }}" required><br>
+
+    <label>Placa:</label><br>
+    <input type="text" name="placa" value="{{ veiculo[3] }}" required><br>
+
+    <label>Dono (Cliente):</label><br>
+    <select name="cliente_id" required>
+        {% for cliente in clientes %}
+            <option value="{{ cliente[0] }}" {% if cliente[0] == veiculo[4] %} selected {% endif %}>{{ cliente[1] }} - CPF: {{ cliente[4] }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Atualizar</button>
+</form>
+
+{% endblock %}

@@ -1,0 +1,2 @@
+Incluir campo CEP no arquivo cliente.py / banco.db/ clientes.html
+Acessibilidade criar um title nos campos de ação (onde o usuário interage) do html

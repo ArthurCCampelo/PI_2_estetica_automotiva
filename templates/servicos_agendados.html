@@ -1,0 +1,64 @@
+<{% extends "base.html" %}
+
+{% block content %}
+    <div class="container">
+        <h1>Agendamentos</h1>
+
+        <form method="POST" action="/agendamentos/cadastrar">
+            <label for="cliente_id">Cliente:</label>
+            <select name="cliente_id" required>
+                {% for cliente in clientes %}
+                    <option value="{{ cliente.id }}">{{ cliente.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="veiculo_id">Veículo:</label>
+            <select name="veiculo_id" required>
+                {% for veiculo in veiculos %}
+                    <option value="{{ veiculo.id }}">{{ veiculo.placa }} - {{ veiculo.modelo }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="servico_id">Serviço:</label>
+            <select name="servico_id" required>
+                {% for servico in servicos %}
+                    <option value="{{ servico.id }}">{{ servico.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="data">Data:</label>
+            <input type="date" name="data" required>
+
+            <label for="hora">Hora:</label>
+            <input type="time" name="hora" required>
+
+            <button type="submit">Agendar</button>
+        </form>
+
+        <h2>Agendamentos Realizados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Veículo</th>
+                    <th>Serviço</th>
+                    <th>Data</th>
+                    <th>Hora</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agendamento in agendamentos %}
+                <tr>
+                    <td>{{ agendamento.id }}</td>
+                    <td>{{ agendamento.cliente_nome }}</td>
+                    <td>{{ agendamento.veiculo_placa }}</td>
+                    <td>{{ agendamento.servico_nome }}</td>
+                    <td>{{ agendamento.data_hora[:10] }}</td>
+                    <td>{{ agendamento.data_hora[11:] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

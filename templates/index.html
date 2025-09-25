@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5 text-center">
+            <h1 class="display-5 fw-bold">Bem-vindo ao sistema da L Brothers</h1>
+            <p class="col-md-8 fs-4 mx-auto">Gerencie seus clientes, veículos, serviços e agendamentos de forma eficiente e organizada.</p>
+            <hr class="my-4">
+            <p class="fs-5">Navegue pelas seções do sistema para começar:</p>
+
+            <div class="d-grid gap-2 col-md-6 mx-auto">
+                <a class="btn btn-primary btn-lg mb-2" href="{{ url_for('clientes.clientes_page') }}" role="button">Gerenciar Clientes</a>
+                <a class="btn btn-secondary btn-lg mb-2" href="{{ url_for('veiculos.veiculos_page') }}" role="button">Gerenciar Veículos</a>
+                <a class="btn btn-info btn-lg mb-2" href="{{ url_for('servicos.servicos_page') }}" role="button">Gerenciar Serviços</a>
+                <a class="btn btn-success btn-lg" href="{{ url_for('agendamentos.agendamentos_page') }}" role="button">Gerenciar Agendamentos</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+cjsocuqwh;oidhwq
